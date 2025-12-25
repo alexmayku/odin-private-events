@@ -727,7 +727,10 @@ small {
   border-top: 1px solid var(--color-gray-100);
   background: var(--color-gray-50);
 }
-
+.event-detail-section ul {
+  padding-left: 0;
+  list-style-position: inside;
+}
 /* ==========================================================================
    Empty State
    ========================================================================== */

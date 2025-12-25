@@ -25,6 +25,18 @@
         <p class="event-detail-content"><%= @event.host.email %></p>
       </section>
     <% end %>
+    <% if @event.invitations.any?%>  
+    <section class="event-detail-section">
+    <h4 class="event-detail-label">Attending</h4>
+
+    <ul>
+      <% @event.invitations.each do |invite| %>
+        <li class="event-detail-content"><%= invite.user&.first_name || "Pending invitation" %></li>
+      <% end %>
+    </ul>
+    </section>
+    <% end %>
+
   </div>
   
   <footer class="event-detail-actions">
