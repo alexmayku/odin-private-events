@@ -1,8 +1,7 @@
-<%= form_with(model: [@event, invitation]) do |form| %>
+<%= form_with(model: [@event, invitation], class: "form-card") do |form| %>
   <% if invitation.errors.any? %>
-    <div style="color: red">
+    <div class="error-list">
       <h2><%= pluralize(invitation.errors.count, "error") %> prohibited this invitation from being saved:</h2>
-
       <ul>
         <% invitation.errors.each do |error| %>
           <li><%= error.full_message %></li>
@@ -11,12 +10,13 @@
     </div>
   <% end %>
 
-  <div>
-    <%= form.label :email, style: "display: block" %>
-    <%= form.email_field :email, placeholder: "name@example.com" %>
+  <div class="form-group">
+    <%= form.label :email, class: "form-label" %>
+    <%= form.email_field :email, class: "form-input", placeholder: "name@example.com", autofocus: true %>
+    <p class="form-hint">Enter the email address of the person you want to invite</p>
   </div>
 
-  <div>
-    <%= form.submit %>
+  <div class="form-group">
+    <%= form.submit "Send Invitation", class: "btn btn-primary btn-lg", style: "width: 100%;" %>
   </div>
 <% end %>

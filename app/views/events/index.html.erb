@@ -1,16 +1,36 @@
-<p style="color: green"><%= notice %></p>
-
 <% content_for :title, "Events" %>
 
-<h1>Events</h1>
-
-<div id="events">
-  <% @events.each do |event| %>
-    <%= render event %>
-    <p>
-      <%= link_to "Show this event", event %>
-    </p>
+<div class="page-header-actions">
+  <div class="page-header">
+    <h1 class="page-title">Upcoming Events</h1>
+    <p class="page-subtitle">Discover and join events happening near you</p>
+  </div>
+  
+  <% if user_signed_in? %>
+    <%= link_to new_event_path, class: "btn btn-primary btn-lg" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      Create Event
+    <% end %>
   <% end %>
 </div>
 
-<%= link_to "New event", new_event_path %>
+<% if @events.any? %>
+  <div class="events-grid">
+    <% @events.each do |event| %>
+      <%= link_to event, class: "card-link", style: "text-decoration: none;" do %>
+        <%= render event %>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty-state">
+    <div class="empty-state-icon">📅</div>
+    <h3 class="empty-state-title">No events yet</h3>
+    <p class="empty-state-description">Be the first to create an event and bring people together!</p>
+    <% if user_signed_in? %>
+      <%= link_to "Create your first event", new_event_path, class: "btn btn-primary" %>
+    <% else %>
+      <%= link_to "Sign up to create events", new_user_registration_path, class: "btn btn-primary" %>
+    <% end %>
+  </div>
+<% end %>

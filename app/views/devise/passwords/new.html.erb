@@ -1,0 +1,35 @@
+<% content_for :title, "Forgot your password?" %>
+
+<div class="form-container">
+  <div class="page-header text-center mb-8">
+    <h1 class="page-title">Forgot your password?</h1>
+    <p class="page-subtitle">Enter your email and we'll send you reset instructions</p>
+  </div>
+
+  <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, class: "form-card" }) do |f| %>
+    <% if resource.errors.any? %>
+      <div class="error-list">
+        <h2><%= pluralize(resource.errors.count, "error") %> occurred:</h2>
+        <ul>
+          <% resource.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= f.label :email, class: "form-label" %>
+      <%= f.email_field :email, class: "form-input", placeholder: "name@example.com", autofocus: true, autocomplete: "email" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.submit "Send reset instructions", class: "btn btn-primary btn-lg", style: "width: 100%;" %>
+    </div>
+  <% end %>
+
+  <div class="form-footer">
+    <p><%= link_to "Back to log in", new_session_path(resource_name) %></p>
+  </div>
+</div>
+

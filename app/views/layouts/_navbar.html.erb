@@ -1,0 +1,17 @@
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-inner">
+    <div class="navbar-left">
+      <%= link_to 'Events', events_path, class: 'navbar-brand' %>
+    </div>
+
+    <div class="navbar-right">
+      <% if user_signed_in? %>
+        <span class="nav-link text-muted"><%= current_user.email %></span>
+        <%= button_to 'Sign out', destroy_user_session_path, method: :delete, class: 'btn btn-ghost btn-sm', form: { 'data-turbo': 'false' } %>
+      <% else %>
+        <%= link_to 'Sign up', new_user_registration_path, class: 'btn btn-secondary btn-sm' %>
+        <%= link_to 'Log in', new_user_session_path, class: 'btn btn-primary btn-sm' %>
+      <% end %>
+    </div>
+  </div>
+</nav>

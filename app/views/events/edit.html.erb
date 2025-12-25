@@ -1,12 +1,14 @@
-<% content_for :title, "Editing event" %>
+<% content_for :title, "Edit Event" %>
 
-<h1>Editing event</h1>
+<div class="form-container">
+  <div class="page-header text-center mb-8">
+    <h1 class="page-title">Edit Event</h1>
+    <p class="page-subtitle">Update your event details</p>
+  </div>
 
-<%= render "form", event: @event %>
+  <%= render "form", event: @event %>
 
-<br>
-
-<div>
-  <%= link_to "Show this event", @event %> |
-  <%= link_to "Back to events", events_path %>
+  <div class="form-footer">
+    <%= link_to "← Back to event", @event %> · <%= link_to "All events", events_path %>
+  </div>
 </div>

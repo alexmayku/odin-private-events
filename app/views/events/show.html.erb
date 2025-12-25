@@ -1,14 +1,53 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, @event.title %>
 
-<%= render @event %>
-
-<div>
-  <%= link_to "Edit this event", edit_event_path(@event) %> |
-  <%= link_to "Back to events", events_path %>
-  <% if current_user == @event.host %>
-    |
-    <%= link_to "Invite a user", new_event_invitation_path(@event) %>
-  <% end %>
-
-  <%= button_to "Destroy this event", @event, method: :delete %>
-</div>
+<article class="event-detail">
+  <header class="event-detail-header">
+    <h1 class="event-detail-title"><%= @event.title %></h1>
+    <% if @event.date.present? %>
+      <div class="event-detail-date">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <%= @event.date.strftime("%A, %B %d, %Y") %>
+      </div>
+    <% end %>
+  </header>
+  
+  <div class="event-detail-body">
+    <% if @event.description.present? %>
+      <section class="event-detail-section">
+        <h4 class="event-detail-label">About this event</h4>
+        <p class="event-detail-content"><%= @event.description %></p>
+      </section>
+    <% end %>
+    
+    <% if @event.host.present? %>
+      <section class="event-detail-section">
+        <h4 class="event-detail-label">Hosted by</h4>
+        <p class="event-detail-content"><%= @event.host.email %></p>
+      </section>
+    <% end %>
+  </div>
+  
+  <footer class="event-detail-actions">
+    <%= link_to events_path, class: "btn btn-secondary" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      Back to events
+    <% end %>
+    
+    <% if user_signed_in? && current_user == @event.host %>
+      <%= link_to edit_event_path(@event), class: "btn btn-secondary" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        Edit
+      <% end %>
+      
+      <%= link_to new_event_invitation_path(@event), class: "btn btn-primary" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+        Invite someone
+      <% end %>
+      
+      <%= button_to @event, method: :delete, class: "btn btn-danger-ghost", form: { data: { turbo_confirm: "Are you sure you want to delete this event?" } } do %>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        Delete
+      <% end %>
+    <% end %>
+  </footer>
+</article>

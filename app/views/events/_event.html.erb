@@ -1,17 +1,17 @@
-<div id="<%= dom_id event %>">
-  <div>
-    <strong>Title:</strong>
-    <%= event.title %>
+<article id="<%= dom_id event %>" class="card">
+  <div class="card-body">
+    <h3 class="card-title"><%= event.title %></h3>
+    
+    <% if event.date.present? %>
+      <div class="card-meta">
+        <%= event.date.strftime("%B %d, %Y") %>
+      </div>
+    <% end %>
+    
+    <% if event.description.present? %>
+      <p class="card-description">
+        <%= truncate(event.description, length: 120) %>
+      </p>
+    <% end %>
   </div>
-
-  <div>
-    <strong>Description:</strong>
-    <%= event.description %>
-  </div>
-
-  <div>
-    <strong>Date:</strong>
-    <%= event.date %>
-  </div>
-
-</div>
+</article>
