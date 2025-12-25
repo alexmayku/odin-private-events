@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "invitations/new"
+  get "invitations/create"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -6,7 +8,14 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   root "events#index"
   devise_for :users
-  resources :events
+
+  resources :users, only: [] do
+    resources :events
+  end
+
+  resources :events do
+    resources :invitations, only: [ :new, :create ]
+  end
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker

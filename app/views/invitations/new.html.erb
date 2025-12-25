@@ -1,0 +1,11 @@
+<% content_for :title, "New Invitation" %>
+
+<h1>Who would you like to invite?</h1>
+
+<%= render "form", invitation: @invitation %>
+
+<br>
+
+<div>
+  <%= link_to "Back to event", events_path %>
+</div>
